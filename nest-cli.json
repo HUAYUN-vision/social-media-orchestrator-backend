@@ -9,6 +9,10 @@
         "name": "@nestjs/swagger",
         "options": { "introspectComments": true, "classValidatorShim": true }
       }
+    ],
+    "assets": [
+      { "include": "i18n/locales/**/*.ftl", "watchAssets": true },
+      { "include": "telegram/profile/**/*.jpg", "watchAssets": true }
     ]
   }
 }

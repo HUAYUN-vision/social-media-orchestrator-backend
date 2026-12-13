@@ -1,7 +1,7 @@
 {
-  "name": "nestjs-template",
+  "name": "social-media-orchestrator-backend",
   "version": "0.0.1",
-  "description": "NestJS starter template",
+  "description": "social media orchestrator backend",
   "private": true,
   "license": "MIT",
   "engines": {
@@ -25,6 +25,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@fluent/bundle": "^0.19.1",
     "@nestjs/common": "^12.6.3",
     "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^12.6.3",
@@ -33,6 +34,7 @@
     "@nestjs/terminus": "^12.2.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "grammy": "^1.48.0",
     "helmet": "^8.3.0",
     "nestjs-pino": "^5.3.2",
     "pino": "^10.4.0",
