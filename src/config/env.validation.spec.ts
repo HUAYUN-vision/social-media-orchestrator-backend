@@ -32,6 +32,20 @@ describe('validateEnv', () => {
     );
   });
 
+  it('accepts an https mini app url and treats a blank one as unset', () => {
+    expect(validateEnv({ BOT_TOKEN }).MINI_APP_URL).toBeUndefined();
+    expect(validateEnv({ BOT_TOKEN, MINI_APP_URL: '  ' }).MINI_APP_URL).toBeUndefined();
+    expect(validateEnv({ BOT_TOKEN, MINI_APP_URL: 'https://app.example.com' }).MINI_APP_URL).toBe(
+      'https://app.example.com',
+    );
+  });
+
+  it('rejects a mini app url that is not https', () => {
+    expect(() => validateEnv({ BOT_TOKEN, MINI_APP_URL: 'http://app.example.com' })).toThrow(
+      /MINI_APP_URL/,
+    );
+  });
+
   it('accepts a complete webhook config', () => {
     const env = validateEnv({
       BOT_TOKEN,

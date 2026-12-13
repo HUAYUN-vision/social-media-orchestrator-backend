@@ -22,6 +22,11 @@ export const envSchema = z
       .string()
       .regex(/^[\w-]{1,256}$/, 'only A-Z, a-z, 0-9, _ and -, up to 256 chars')
       .optional(),
+    // HTTPS address of the Telegram Mini App. Empty means the open-site button stays off.
+    MINI_APP_URL: z.preprocess(
+      (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+      z.url({ protocol: /^https$/ }).optional(),
+    ),
   })
   .superRefine((env, ctx) => {
     if (env.BOT_MODE !== 'webhook') return;

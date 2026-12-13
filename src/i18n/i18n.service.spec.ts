@@ -11,7 +11,7 @@ describe('I18nService', () => {
 
   it('has the same keys in every locale', () => {
     const reference = i18n.keys(DEFAULT_LOCALE).sort();
-    expect(reference).toEqual(['bot-about', 'bot-description', 'bot-name']);
+    expect(reference).toEqual(['bot-about', 'bot-description', 'bot-name', 'open-site', 'start']);
     for (const locale of SUPPORTED_LOCALES) {
       expect({ locale, keys: i18n.keys(locale).sort() }).toEqual({ locale, keys: reference });
     }
